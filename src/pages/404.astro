@@ -2,12 +2,13 @@
 import BaseLayout from "../layout/base-layout.astro";
 import { styles as layout } from "../layout/layout.styles";
 import { page } from "../layout/page.styles";
+import { sitePath } from "../site";
 ---
 
 <BaseLayout title="Page not found">
   <section class={`${layout.gutter} ${page.section}`}>
     <h1 class={page.title} data-evaporates>This page evaporated</h1>
-    <p class={page.lead}>There is nothing at this address. Try the <a href="/blog/">blog</a> or the <a href="/projects/">projects</a>.</p>
+    <p class={page.lead}>There is nothing at this address. Try the <a href={sitePath("blog/")}>blog</a> or the <a href={sitePath("projects/")}>projects</a>.</p>
   </section>
 </BaseLayout>
 

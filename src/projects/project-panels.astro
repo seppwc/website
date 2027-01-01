@@ -1,5 +1,6 @@
 ---
 import { getProjects, projectLook } from "./projects";
+import { sitePath } from "../site";
 import ProjectMark from "./project-mark.astro";
 import { styles } from "./projects.styles";
 
@@ -12,7 +13,7 @@ const projects = await getProjects();
     projects.map(({ id, data }, index) => {
       const { field } = projectLook(id);
       return (
-        <a class={`${styles.panel} ${field}`} href={`/projects/${id}/`} data-play>
+        <a class={`${styles.panel} ${field}`} href={sitePath(`projects/${id}/`)} data-play>
           <ProjectMark
             id={id}
             class={styles.panelMark}

@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import { sitePath } from "../site";
 
 export type Post = CollectionEntry<"published"> | CollectionEntry<"drafts">;
 
@@ -12,7 +13,7 @@ export async function getDrafts(): Promise<Post[]> {
 }
 
 export function postUrl(post: Post): string {
-  return `/blog/${post.id}/`;
+  return sitePath(`blog/${post.id}/`);
 }
 
 function newestFirst(posts: Post[]): Post[] {
