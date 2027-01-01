@@ -1,17 +1,23 @@
 ---
 import { getProjects, projectLook } from "./projects";
+import ProjectMark from "./project-mark.astro";
 import { styles } from "./projects.styles";
 
+const ENTRANCE_STEP_MS = 90;
 const projects = await getProjects();
 ---
 
 <div class={styles.panels}>
   {
-    projects.map(({ id, data }) => {
-      const { mark, field } = projectLook(id);
+    projects.map(({ id, data }, index) => {
+      const { field } = projectLook(id);
       return (
-        <a class={`${styles.panel} ${field}`} href={`/projects/${id}/`}>
-          <img class={styles.panelMark} src={mark} alt="" />
+        <a class={`${styles.panel} ${field}`} href={`/projects/${id}/`} data-play>
+          <ProjectMark
+            id={id}
+            class={styles.panelMark}
+            style={`view-transition-name: mark-${id}; animation-delay: ${index * ENTRANCE_STEP_MS}ms`}
+          />
           <div>
             <h2 class={styles.panelName}>{data.name}</h2>
             <p class={styles.panelText}>{data.tagline}</p>

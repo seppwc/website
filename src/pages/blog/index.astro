@@ -1,5 +1,6 @@
 ---
 import PostList from "../../blog/post-list.astro";
+import BlogWatermarks from "../../blog/blog-watermarks.astro";
 import { getPosts } from "../../blog/posts";
 import BaseLayout from "../../layout/base-layout.astro";
 import { styles as layout } from "../../layout/layout.styles";
@@ -9,6 +10,7 @@ const posts = await getPosts();
 ---
 
 <BaseLayout title="Blog" description="Posts about web development, Guardrayl, Polyph and VaporCSS.">
+  <BlogWatermarks />
   <section class={`${layout.gutter} ${page.section} ${page.split}`}>
     <div>
       <h1 class={page.title}>Blog</h1>

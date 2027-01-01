@@ -1,7 +1,7 @@
 import { getEntries, type CollectionEntry } from "astro:content";
-import guardraylMark from "./marks/guardrayl.svg?url";
-import polyphMark from "./marks/polyph.svg?url";
-import vaporcssMark from "./marks/vaporcss.svg?url";
+import guardraylMark from "./marks/guardrayl.svg?raw";
+import polyphMark from "./marks/polyph.svg?raw";
+import vaporcssMark from "./marks/vaporcss.svg?raw";
 import { fields } from "./projects.styles";
 
 export type Project = CollectionEntry<"projects">;

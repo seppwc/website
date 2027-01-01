@@ -5,6 +5,7 @@ import { getPosts } from "../../blog/posts";
 import BaseLayout from "../../layout/base-layout.astro";
 import { styles as layout } from "../../layout/layout.styles";
 import { page } from "../../layout/page.styles";
+import ProjectMark from "../../projects/project-mark.astro";
 import { getProjects, projectLook, type Project } from "../../projects/projects";
 import { styles } from "../../projects/projects.styles";
 
@@ -19,7 +20,7 @@ interface Props {
 
 const { project } = Astro.props;
 const { name, tagline, version, docs, repo, npm } = project.data;
-const { mark, field } = projectLook(project.id);
+const { field } = projectLook(project.id);
 const { Content } = await render(project);
 const posts = (await getPosts()).filter((post) =>
   post.data.projects.some(({ id }) => id === project.id),
@@ -37,7 +38,14 @@ const posts = (await getPosts()).filter((post) =>
         <a class={styles.fact} href={npm}>npm (version {version})</a>
       </div>
     </div>
-    <img class={styles.headerMark} src={mark} alt={`${name} logo`} />
+    <ProjectMark
+      id={project.id}
+      label={`${name} logo`}
+      class={styles.headerMark}
+      style={`view-transition-name: mark-${project.id}`}
+      data-play
+      data-egg={project.id}
+    />
   </header>
   <div class={styles.body}>
     <div class="prose"><Content /></div>

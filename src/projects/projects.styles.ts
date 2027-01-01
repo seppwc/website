@@ -1,10 +1,15 @@
-import { defineStyles } from "vaporcss";
+import { defineKeyframes, defineStyles } from "vaporcss";
 import { theme } from "../design/theme";
 
 export const fields = defineStyles({
   guardrayl: { background: theme.color.guardrayl },
   polyph: { background: theme.color.polyph },
   vaporcss: { background: theme.color.vaporcss },
+});
+
+const arrive = defineKeyframes({
+  from: { transform: "translateY(2.5rem) scale(0.7)", opacity: 0 },
+  to: { transform: "none", opacity: 1 },
 });
 
 export const styles = defineStyles({
@@ -28,12 +33,10 @@ export const styles = defineStyles({
     },
   },
   panelMark: {
-    width: "100%",
+    display: "block",
     height: "5.5rem",
-    objectFit: "contain",
-    transition: "transform 250ms ease-out",
+    animation: `${arrive} 600ms cubic-bezier(0.3, 1.5, 0.5, 1) backwards`,
     "@media (min-width: 800px)": { height: "clamp(11rem, 19vw, 17rem)" },
-    "@media (prefers-reduced-motion: reduce)": { transition: "none" },
   },
   panelName: { fontSize: "clamp(1.6rem, 2.6vw, 2.1rem)" },
   panelText: {
@@ -49,7 +52,10 @@ export const styles = defineStyles({
     "@media (min-width: 800px)": { gridTemplateColumns: "1fr auto" },
   },
   headerMark: {
+    display: "block",
+    width: "clamp(6rem, 22vw, 15rem)",
     height: "clamp(6rem, 22vw, 15rem)",
+    touchAction: "manipulation",
     "@media (max-width: 799px)": { order: -1 },
   },
   tagline: { fontSize: "1.3rem", margin: "0.9rem 0 0", maxWidth: "34rem" },

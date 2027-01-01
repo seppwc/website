@@ -37,3 +37,9 @@ Project pages are in `src/content/projects/`.
 ## VaporCSS in Astro
 
 `integrations/vaporcss.ts` keeps the stylesheet that VaporCSS 0.6.0 would otherwise lose in an Astro build. Colors and fonts are plain constants in `src/design/theme.ts`, because a `defineTheme` theme cannot be read from another file yet.
+
+## Animations and easter eggs
+
+- Each logo has its own hover animation, in `src/projects/project-mark.motion.ts`. The parts that move are marked with `data-part` in the SVG files.
+- Typing `guardrayl`, `polyph` or `vaporcss` on any page plays an easter egg. On a phone, tap the logo on a project page three times. The code is in `src/easter-eggs/`, and loads only when somebody finds one.
+- Visitors who ask their system for reduced motion see none of this.

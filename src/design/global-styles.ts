@@ -4,6 +4,17 @@ import { theme } from "./theme";
 defineGlobalStyles({
   ":root": { colorScheme: "light dark" },
   "*, *::before, *::after": { boxSizing: "border-box", minWidth: 0 },
+  "@view-transition": { navigation: "auto" },
+  "*, *::before, *::after": {
+    "@media (prefers-reduced-motion: reduce)": {
+      animation: "none !important",
+      transition: "none !important",
+    },
+  },
+  // Separate from the rule above: a browser without view transitions skips a whole rule.
+  "::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*)": {
+    "@media (prefers-reduced-motion: reduce)": { animation: "none !important" },
+  },
   body: {
     margin: 0,
     background: theme.color.page,
