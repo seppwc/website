@@ -6,6 +6,7 @@ import { getDrafts, getPublishedPosts, type Post } from "../../blog/posts";
 import BaseLayout from "../../layout/base-layout.astro";
 import { page } from "../../layout/page.styles";
 import PlaceholderNote from "../../layout/placeholder-note.astro";
+import { sitePath } from "../../site";
 
 export async function getStaticPaths() {
   const posts = [...(await getPublishedPosts()), ...(await getDrafts())];
@@ -29,6 +30,6 @@ const { Content } = await render(post);
       {post.collection === "drafts" && <PlaceholderNote>this post is a draft, so it is not part of the built site.</PlaceholderNote>}
     </header>
     <div class="prose"><Content /></div>
-    <p class={styles.end}><a href="/blog/">All posts</a></p>
+    <p class={styles.end}><a href={sitePath("blog/")}>All posts</a></p>
   </article>
 </BaseLayout>

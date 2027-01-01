@@ -4,7 +4,7 @@ import "@fontsource-variable/gabarito";
 import "@fontsource-variable/jetbrains-mono";
 import "../design/global-styles";
 import "../design/prose";
-import { site } from "../site";
+import { site, sitePath } from "../site";
 import { styles } from "./layout.styles";
 
 interface Props {
@@ -16,8 +16,8 @@ const { title, description = site.description } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const links = [
-  { href: "/blog/", label: "Blog" },
-  { href: "/projects/", label: "Projects" },
+  { href: sitePath("blog/"), label: "Blog" },
+  { href: sitePath("projects/"), label: "Projects" },
 ];
 ---
 
@@ -32,14 +32,14 @@ const links = [
     <meta property="og:title" content={title ?? site.name} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
-    <link rel="stylesheet" href="/vapor.css" />
+    <link rel="icon" href={sitePath("favicon.svg")} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href={sitePath("rss.xml")} />
+    <link rel="stylesheet" href={sitePath("vapor.css")} />
   </head>
   <body class={styles.body}>
     <a class={styles.skip} href="#content">Skip to content</a>
     <header class={`${styles.bar} ${styles.gutter}`}>
-      <a class={styles.name} href="/">{site.name}</a>
+      <a class={styles.name} href={sitePath()}>{site.name}</a>
       <nav class={styles.nav} aria-label="Main">
         {
           links.map(({ href, label }) => (
@@ -59,7 +59,7 @@ const links = [
       <span>Built with Astro and VaporCSS</span>
       <nav class={styles.nav} aria-label="Elsewhere">
         <a class={styles.navLink} href={site.github}>GitHub</a>
-        <a class={styles.navLink} href="/rss.xml">RSS</a>
+        <a class={styles.navLink} href={sitePath("rss.xml")}>RSS</a>
       </nav>
     </footer>
     <script>

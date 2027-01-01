@@ -8,7 +8,7 @@ Needs Node.js 22.23.4 or later, and pnpm.
 
 ```bash
 pnpm install
-pnpm dev      # http://localhost:4321
+pnpm dev      # http://localhost:4321/website/
 pnpm check    # types
 pnpm build    # writes the site to dist/
 ```
@@ -35,9 +35,13 @@ projects: [guardrayl] # optional, lists the post on that project's page
 
 Project pages are in `src/content/projects/`.
 
-## Before launch
+In a post, link to other pages of the site with a relative link, such as `[Polyph](../../projects/polyph/)`.
 
-- Set the domain in `src/site.ts`.
+## Publishing the site
+
+`.github/workflows/deploy.yml` checks and builds the site for every pull request. After each push to `main`, it also publishes it to GitHub Pages at <https://seppwc.github.io/website/>. In the repository settings, the source under Pages must be "GitHub Actions".
+
+To use your own domain, set it in the repository settings under Pages, then change `url` and `base` in `src/site.ts`.
 
 ## VaporCSS in Astro
 

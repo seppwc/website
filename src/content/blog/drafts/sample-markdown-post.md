@@ -5,7 +5,7 @@ date: 2027-01-01
 projects: [vaporcss]
 ---
 
-This paragraph shows body text, with **bold text**, *italics*, a [link to the projects](/projects/) and some `inline code`.
+This paragraph shows body text, with **bold text**, *italics*, a [link to the projects](../../projects/) and some `inline code`.
 
 ## Code
 
