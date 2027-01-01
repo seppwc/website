@@ -31,8 +31,7 @@ Project pages are in `src/content/projects/`.
 
 ## Before launch
 
-- Set the domain and the name in `src/site.ts`.
-- Write the "About me" text in `src/pages/index.astro`.
+- Set the domain in `src/site.ts`.
 - Delete the two sample posts in `src/content/blog/`.
 
 ## VaporCSS in Astro
