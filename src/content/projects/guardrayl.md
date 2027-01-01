@@ -22,6 +22,10 @@ Guardrayl turns those rules into checks:
 
 The same checks help coding agents, which often see only part of a project. Every problem is reported with a suggested fix.
 
+## Why I started it
+
+On earlier teams, adding a feature often meant touching lots of unrelated files, because contexts and business models had leaked into each other. Then I joined a team that was going all in on domain-driven design (DDD), and I fell in love with it. But even when you know DDD, it is hard to follow correctly every time, and that goes for coding agents too. So I took an old project of mine, FuchsiaJS, gave it a compiler, and started adapting it to follow DDD principles. That became Guardrayl.
+
 ## What it looks like
 
 Business rules go in an aggregate. This one makes sure that an invoice is issued only once:
