@@ -20,6 +20,10 @@ Polyph makes those mistakes fail a check instead:
 - The compiler explains what is wrong, why it matters, and usually how to fix it, in a form that agents can read too.
 - Examples sit next to the component and run as tests.
 
+## Why I started it
+
+Honestly, Polyph was just an experiment at first: could a framework built for AI coders lead to more consistent and reliable code? Most frameworks are written with brevity and humans in mind, but an AI doesn't care about writing a lot of code. The issue is that it is trained on bad habits, and the freedom in some frameworks means that two agents can end up with two different solutions to the same problem. My hope is that Polyph solves this by having one way to do things.
+
 ## What it looks like
 
 A counter, with its test:
