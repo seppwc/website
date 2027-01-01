@@ -15,7 +15,14 @@ pnpm build    # writes the site to dist/
 
 ## Write a post
 
-Add a file to `src/content/blog/`. The file name becomes the address. Use `.md`, or `.mdx` to use components in the post.
+Each post is one file, and its folder decides whether it is on the website:
+
+- `src/content/blog/drafts/`: only shown in `pnpm dev`, under "Drafts" on the blog page.
+- `src/content/blog/published/`: on the website.
+
+To publish a post, set its date and move the file from `drafts/` to `published/`. To take it down, move it back. The file name becomes the address. Use `.md`, or `.mdx` to use components in the post.
+
+This repository is public, so anyone can read a draft on GitHub once it is pushed.
 
 ```yaml
 ---
@@ -23,7 +30,6 @@ title: The title
 description: One or two sentences for the blog list and search engines.
 date: 2027-01-31
 projects: [guardrayl] # optional, lists the post on that project's page
-draft: true # optional, shows the post only in `pnpm dev`
 ---
 ```
 
@@ -32,7 +38,6 @@ Project pages are in `src/content/projects/`.
 ## Before launch
 
 - Set the domain in `src/site.ts`.
-- Delete the two sample posts in `src/content/blog/`.
 
 ## VaporCSS in Astro
 

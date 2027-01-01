@@ -1,12 +1,13 @@
 ---
 import PostList from "../../blog/post-list.astro";
 import BlogWatermarks from "../../blog/blog-watermarks.astro";
-import { getPosts } from "../../blog/posts";
+import { getDrafts, getPublishedPosts } from "../../blog/posts";
 import BaseLayout from "../../layout/base-layout.astro";
 import { styles as layout } from "../../layout/layout.styles";
 import { page } from "../../layout/page.styles";
 
-const posts = await getPosts();
+const posts = await getPublishedPosts();
+const drafts = await getDrafts();
 ---
 
 <BaseLayout title="Blog" description="Posts about web development, Guardrayl, Polyph and VaporCSS.">
@@ -18,4 +19,15 @@ const posts = await getPosts();
     </div>
     <PostList posts={posts} />
   </section>
+  {
+    drafts.length > 0 && (
+      <section class={`${layout.gutter} ${page.section} ${page.split}`}>
+        <div>
+          <h2 class={page.sectionTitle}>Drafts</h2>
+          <p class={page.lead}>Only you see these. They are not part of the built site.</p>
+        </div>
+        <PostList posts={drafts} headingLevel="h3" />
+      </section>
+    )
+  }
 </BaseLayout>

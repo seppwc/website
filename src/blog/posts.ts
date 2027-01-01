@@ -1,13 +1,20 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 
-export type Post = CollectionEntry<"blog">;
+export type Post = CollectionEntry<"published"> | CollectionEntry<"drafts">;
 
-/** Returns the posts to show, newest first. Drafts show only in `pnpm dev`. */
-export async function getPosts(): Promise<Post[]> {
-  const posts = await getCollection("blog", ({ data }) => import.meta.env.DEV || !data.draft);
-  return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+export async function getPublishedPosts(): Promise<Post[]> {
+  return newestFirst(await getCollection("published"));
+}
+
+/** Returns the drafts in `pnpm dev`, and nothing when the site is built. */
+export async function getDrafts(): Promise<Post[]> {
+  return import.meta.env.DEV ? newestFirst(await getCollection("drafts")) : [];
 }
 
 export function postUrl(post: Post): string {
   return `/blog/${post.id}/`;
+}
+
+function newestFirst(posts: Post[]): Post[] {
+  return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }

@@ -3,9 +3,10 @@ import { theme } from "./theme";
 
 defineGlobalStyles({
   ":root": { colorScheme: "light dark" },
-  "*, *::before, *::after": { boxSizing: "border-box", minWidth: 0 },
   "@view-transition": { navigation: "auto" },
   "*, *::before, *::after": {
+    boxSizing: "border-box",
+    minWidth: 0,
     "@media (prefers-reduced-motion: reduce)": {
       animation: "none !important",
       transition: "none !important",

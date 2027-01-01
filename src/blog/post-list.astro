@@ -11,6 +11,7 @@ interface Props {
 const { posts, headingLevel: Heading = "h2" } = Astro.props;
 ---
 
+{posts.length === 0 && <p class={styles.meta}>The first post is on its way.</p>}
 <ul class={styles.list}>
   {
     posts.map((post) => (
@@ -19,10 +20,7 @@ const { posts, headingLevel: Heading = "h2" } = Astro.props;
           <a class={styles.itemLink} href={postUrl(post)}>{post.data.title}</a>
         </Heading>
         <p class={styles.itemText}>{post.data.description}</p>
-        <div class={styles.meta}>
-          <PostDate date={post.data.date} />
-          {post.data.draft && " (draft)"}
-        </div>
+        <div class={styles.meta}><PostDate date={post.data.date} /></div>
       </li>
     ))
   }

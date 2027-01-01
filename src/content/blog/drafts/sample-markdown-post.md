@@ -3,7 +3,6 @@ title: "Sample post: everything Markdown can do here"
 description: Filler text that shows headings, code, lists, quotes and tables.
 date: 2027-01-01
 projects: [vaporcss]
-sample: true
 ---
 
 This paragraph shows body text, with **bold text**, *italics*, a [link to the projects](/projects/) and some `inline code`.
@@ -26,9 +25,9 @@ export const styles = defineStyles({
 
 ## Lists and quotes
 
-- Each post is one file in `src/content/blog/`.
+- Published posts are in `src/content/blog/published/`.
 - The file name becomes the address.
-- A post with `draft: true` is left out of the build.
+- A file in `src/content/blog/drafts/` is left out of the site.
 
 > A quote stands out from the text around it.
 
