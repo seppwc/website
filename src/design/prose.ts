@@ -33,6 +33,9 @@ defineGlobalStyles({
   ".prose table": { display: "block", overflowX: "auto", borderCollapse: "collapse" },
   ".prose th, .prose td": {
     textAlign: "start",
+    verticalAlign: "top",
+    // On a phone, a wide table scrolls sideways instead of squeezing its columns.
+    minWidth: "8.5rem",
     padding: "0.55rem 1.25rem 0.55rem 0",
     borderBottom: `1px solid ${theme.color.line}`,
   },
