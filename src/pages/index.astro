@@ -1,0 +1,35 @@
+---
+import PostList from "../blog/post-list.astro";
+import { getPosts } from "../blog/posts";
+import BaseLayout from "../layout/base-layout.astro";
+import { styles as layout } from "../layout/layout.styles";
+import { page } from "../layout/page.styles";
+import PlaceholderNote from "../layout/placeholder-note.astro";
+import ProjectPanels from "../projects/project-panels.astro";
+
+const LATEST_POST_COUNT = 5;
+const latestPosts = (await getPosts()).slice(0, LATEST_POST_COUNT);
+---
+
+<BaseLayout>
+  <section class={`${layout.gutter} ${page.section}`}>
+    <h1 class={page.title}>I build tools for the web and write about them</h1>
+    <p class={page.lead}>
+      Notes on web development, and on making a backend framework, a frontend framework and a CSS compiler.
+    </p>
+  </section>
+
+  <ProjectPanels />
+
+  <section class={`${layout.gutter} ${page.section} ${page.split}`}>
+    <h2 class={page.sectionTitle}>Latest posts</h2>
+    <PostList posts={latestPosts} headingLevel="h3" />
+  </section>
+
+  <section class={`${layout.gutter} ${page.section} ${page.split}`}>
+    <h2 class={page.sectionTitle}>About me</h2>
+    <PlaceholderNote>
+      a few sentences about Joseph go here, such as where they work, what they like to build, and how to reach them.
+    </PlaceholderNote>
+  </section>
+</BaseLayout>

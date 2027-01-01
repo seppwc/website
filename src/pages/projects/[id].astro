@@ -1,0 +1,53 @@
+---
+import { render } from "astro:content";
+import PostList from "../../blog/post-list.astro";
+import { getPosts } from "../../blog/posts";
+import BaseLayout from "../../layout/base-layout.astro";
+import { styles as layout } from "../../layout/layout.styles";
+import { page } from "../../layout/page.styles";
+import { getProjects, projectLook, type Project } from "../../projects/projects";
+import { styles } from "../../projects/projects.styles";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { name, tagline, version, docs, repo, npm } = project.data;
+const { mark, field } = projectLook(project.id);
+const { Content } = await render(project);
+const posts = (await getPosts()).filter((post) =>
+  post.data.projects.some(({ id }) => id === project.id),
+);
+---
+
+<BaseLayout title={name} description={tagline}>
+  <header class={`${layout.gutter} ${styles.header} ${field}`}>
+    <div>
+      <h1 class={page.title}>{name}</h1>
+      <p class={styles.tagline}>{tagline}</p>
+      <div class={styles.facts}>
+        <a class={styles.fact} href={docs}>Documentation</a>
+        <a class={styles.fact} href={repo}>GitHub</a>
+        <a class={styles.fact} href={npm}>npm (version {version})</a>
+      </div>
+    </div>
+    <img class={styles.headerMark} src={mark} alt={`${name} logo`} />
+  </header>
+  <div class={styles.body}>
+    <div class="prose"><Content /></div>
+    {
+      posts.length > 0 && (
+        <section class={styles.related}>
+          <h2 class={styles.relatedTitle}>Posts about {name}</h2>
+          <PostList posts={posts} headingLevel="h3" />
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>

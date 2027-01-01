@@ -1,0 +1,34 @@
+---
+import { render } from "astro:content";
+import { styles } from "../../blog/blog.styles";
+import PostDate from "../../blog/post-date.astro";
+import { getPosts, type Post } from "../../blog/posts";
+import BaseLayout from "../../layout/base-layout.astro";
+import { page } from "../../layout/page.styles";
+import PlaceholderNote from "../../layout/placeholder-note.astro";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class={styles.article}>
+    <header class={styles.header}>
+      <h1 class={page.title}>{post.data.title}</h1>
+      <p class={`${page.lead} ${styles.headerText}`}>{post.data.description}</p>
+      <div class={styles.meta}><PostDate date={post.data.date} /></div>
+      {post.data.sample && <PlaceholderNote>this is sample text that shows how a post looks. Delete it before launch.</PlaceholderNote>}
+    </header>
+    <div class="prose"><Content /></div>
+    <p class={styles.end}><a href="/blog/">All posts</a></p>
+  </article>
+</BaseLayout>

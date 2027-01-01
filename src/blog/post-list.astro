@@ -1,0 +1,29 @@
+---
+import PostDate from "./post-date.astro";
+import { postUrl, type Post } from "./posts";
+import { styles } from "./blog.styles";
+
+interface Props {
+  posts: Post[];
+  headingLevel?: "h2" | "h3";
+}
+
+const { posts, headingLevel: Heading = "h2" } = Astro.props;
+---
+
+<ul class={styles.list}>
+  {
+    posts.map((post) => (
+      <li class={styles.item}>
+        <Heading class={styles.itemTitle}>
+          <a class={styles.itemLink} href={postUrl(post)}>{post.data.title}</a>
+        </Heading>
+        <p class={styles.itemText}>{post.data.description}</p>
+        <div class={styles.meta}>
+          <PostDate date={post.data.date} />
+          {post.data.draft && " (draft)"}
+        </div>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layout/base-layout.astro";
+import { styles as layout } from "../layout/layout.styles";
+import { page } from "../layout/page.styles";
+---
+
+<BaseLayout title="Page not found">
+  <section class={`${layout.gutter} ${page.section}`}>
+    <h1 class={page.title}>Page not found</h1>
+    <p class={page.lead}>There is nothing at this address. Try the <a href="/blog/">blog</a> or the <a href="/projects/">projects</a>.</p>
+  </section>
+</BaseLayout>
