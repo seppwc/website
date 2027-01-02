@@ -32,8 +32,19 @@ const latestPosts = (await getPublishedPosts()).slice(0, LATEST_POST_COUNT);
   <section class={`${layout.gutter} ${page.section} ${page.split}`}>
     <h2 class={page.sectionTitle}>About me</h2>
     <div class="prose">
-      <p>I'm a senior software engineer, and I'm passionate about building tools.</p>
-      <p>You can find my code on <a href={site.github}>GitHub</a>.</p>
+      <p>I'm a senior software engineer, and I'm passionate about building tools. Two of the three on this site started as experiments, and the third came out of my day job.</p>
+      <p>
+        <a data-accent="vaporcss" href={sitePath("projects/vaporcss/")}>VaporCSS</a> was going to be a plugin for JSS. In the end, it felt easier to learn how to write a compiler myself.
+      </p>
+      <p>
+        <a data-accent="polyph" href={sitePath("projects/polyph/")}>Polyph</a> began with a question: could a framework built for AI coders lead to more consistent and reliable code?
+      </p>
+      <p>
+        <a data-accent="guardrayl" href={sitePath("projects/guardrayl/")}>Guardrayl</a> followed a move to a new team at work. They were fully into domain-driven design, and I fell in love with it. But it is hard to follow correctly every time, so I gave an old project of mine a compiler that checks it.
+      </p>
+      <p>
+        To see all three working together, play <a href="https://pressit.lagbox.dev">Go on, press it</a>, a party game for phones, or read <a href={sitePath("blog/go-on-press-it/")}>how it was built</a>. The rest of my code is on <a href={site.github}>GitHub</a>.
+      </p>
     </div>
   </section>
 </BaseLayout>
