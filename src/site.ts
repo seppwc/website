@@ -3,7 +3,7 @@ export const site = {
   url: "https://blog.lagbox.dev",
   /** The folder of the domain that the site is in. */
   base: "/",
-  name: "seppcodes",
+  name: "sepp @ lagbox",
   description: "Notes on web development, and the tools I build: Guardrayl, Polyph and VaporCSS.",
   github: "https://github.com/seppwc",
   linkedin: "https://www.linkedin.com/in/joseph-wikramaratna-clarke-825209177",

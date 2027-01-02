@@ -1,5 +1,10 @@
-import { defineStyles } from "vaporcss";
+import { defineKeyframes, defineStyles } from "vaporcss";
 import { theme } from "../design/theme";
+
+const draw = defineKeyframes({
+  from: { strokeDasharray: "1", strokeDashoffset: "1" },
+  to: { strokeDasharray: "1", strokeDashoffset: "0" },
+});
 
 export const styles = defineStyles({
   body: { minHeight: "100dvh", display: "flex", flexDirection: "column" },
@@ -16,11 +21,14 @@ export const styles = defineStyles({
     flexWrap: "wrap",
     justifyContent: "space-between",
     alignItems: "center",
-    columnGap: "2rem",
+    columnGap: "0.9rem",
     paddingBlock: "0.9rem",
   },
   gutter: { paddingInline: "max(1.25rem, calc((100vw - 1240px) / 2), 4vw)" },
   name: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "0.55rem",
     fontFamily: theme.font.display,
     fontWeight: 700,
     fontSize: "1.4rem",
@@ -28,7 +36,13 @@ export const styles = defineStyles({
     textDecoration: "none",
     paddingBlock: "0.5rem",
   },
-  nav: { display: "flex", flexWrap: "wrap", columnGap: "1.75rem" },
+  logo: {
+    width: "2.25rem",
+    height: "2.25rem",
+    // The box is one line, so the pen can draw it again in one go.
+    ":is(a:hover, a:focus-visible) > & [data-pen-line]": { animation: `${draw} 1600ms ease-in-out` },
+  },
+  nav: { display: "flex", flexWrap: "wrap", columnGap: "clamp(1.1rem, 5vw, 1.75rem)" },
   navLink: {
     color: theme.color.ink,
     textDecoration: "none",

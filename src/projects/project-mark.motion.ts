@@ -2,7 +2,7 @@ import { defineGlobalStyles, defineKeyframes } from "vaporcss";
 
 /**
  * Each logo moves like its project: the Guardrayl facets come apart and hold,
- * Polyph hops, and the tips of VaporCSS drift off. The parts are marked with
+ * Polyph rolls up like tape and back out, and the tips of VaporCSS drift off. The parts are marked with
  * `data-part` in the SVG files, and move when a parent with `data-play` is
  * hovered or focused.
  */
@@ -11,11 +11,20 @@ const scatter = defineKeyframes({
   "35%, 50%": { transform: "translate(var(--x), var(--y))" },
 });
 
-const hop = defineKeyframes({
-  "0%, 100%": { transform: "none" },
-  "20%": { transform: "scale(1.12, 0.84)" },
-  "50%": { transform: "translateY(-16%) scale(0.95, 1.06) rotate(-7deg)" },
-  "78%": { transform: "scale(1.07, 0.92)" },
+/** How far the strip of the Polyph logo moves along its path: the whole stem, then half a turn. */
+const ROLL_LENGTH = 384;
+
+/** The gap starts this far ahead of the strip, as in `polyph.svg`. */
+const GAP_LEAD = 7;
+
+const roll = defineKeyframes({
+  "0%, 100%": { strokeDashoffset: "0" },
+  "48%, 54%": { strokeDashoffset: `${-ROLL_LENGTH}` },
+});
+
+const rollGap = defineKeyframes({
+  "0%, 100%": { strokeDashoffset: `${GAP_LEAD}` },
+  "48%, 54%": { strokeDashoffset: `${GAP_LEAD - ROLL_LENGTH}` },
 });
 
 const evaporate = defineKeyframes({
@@ -39,8 +48,11 @@ defineGlobalStyles({
   ":is([data-play]:hover, [data-play]:focus-visible) [data-part='shade']": {
     animation: `${fade} 900ms ease`,
   },
-  ":is([data-play]:hover, [data-play]:focus-visible) [data-part='letter']": {
-    animation: `${hop} 700ms ease-in-out`,
+  ":is([data-play]:hover, [data-play]:focus-visible) [data-part='strip']": {
+    animation: `${roll} 1800ms ease-in-out`,
+  },
+  ":is([data-play]:hover, [data-play]:focus-visible) [data-part='strip-gap']": {
+    animation: `${rollGap} 1800ms ease-in-out`,
   },
   ":is([data-play]:hover, [data-play]:focus-visible) [data-part='puff']": {
     animation: `${evaporate} 1400ms ease-in-out`,
