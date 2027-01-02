@@ -21,6 +21,9 @@ export const styles = defineStyles({
   },
   gutter: { paddingInline: "max(1.25rem, calc((100vw - 1240px) / 2), 4vw)" },
   name: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "0.55rem",
     fontFamily: theme.font.display,
     fontWeight: 700,
     fontSize: "1.4rem",

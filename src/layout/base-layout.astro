@@ -45,7 +45,10 @@ const links = [
     <a class={styles.skip} href="#content">Skip to content</a>
     <div class={styles.stripe}>{stripe.map((part) => <span class={styles.stripePart} data-accent={part} />)}</div>
     <header class={`${styles.bar} ${styles.gutter}`}>
-      <a class={styles.name} href={sitePath()}>{site.name}</a>
+      <a class={styles.name} href={sitePath()}>
+        <img src={sitePath("favicon.svg")} alt="" width="32" height="32" />
+        {site.name}
+      </a>
       <nav class={styles.nav} aria-label="Main">
         {
           links.map(({ href, label }) => (
