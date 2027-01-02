@@ -11,8 +11,8 @@ const LATEST_POST_COUNT = 5;
 const latestPosts = (await getPublishedPosts()).slice(0, LATEST_POST_COUNT);
 ---
 
-<BaseLayout>
-  <section class={`${layout.gutter} ${page.section}`}>
+<BaseLayout accent="guardrayl">
+  <section class={`${layout.gutter} ${page.hero}`}>
     <h1 class={page.title}>I build tools for the web and write about them</h1>
     <p class={page.lead}>
       Notes on web development, and on making a backend framework, a frontend framework and a CSS compiler.
@@ -26,7 +26,7 @@ const latestPosts = (await getPublishedPosts()).slice(0, LATEST_POST_COUNT);
     <PostList posts={latestPosts} headingLevel="h3" />
   </section>
 
-  <section class={`${layout.gutter} ${page.section} ${page.split}`}>
+  <section class={`${layout.gutter} ${page.hero} ${page.split}`} data-accent="polyph">
     <h2 class={page.sectionTitle}>About me</h2>
     <div class="prose">
       <p>I'm a senior software engineer, and I'm passionate about building tools.</p>

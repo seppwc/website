@@ -2,7 +2,7 @@
 import { render } from "astro:content";
 import { styles } from "../../blog/blog.styles";
 import PostDate from "../../blog/post-date.astro";
-import { getDrafts, getPublishedPosts, type Post } from "../../blog/posts";
+import { getDrafts, getPublishedPosts, postAccent, type Post } from "../../blog/posts";
 import BaseLayout from "../../layout/base-layout.astro";
 import { page } from "../../layout/page.styles";
 import PlaceholderNote from "../../layout/placeholder-note.astro";
@@ -21,15 +21,19 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description}>
-  <article class={styles.article}>
-    <header class={styles.header}>
-      <h1 class={page.title}>{post.data.title}</h1>
-      <p class={`${page.lead} ${styles.headerText}`}>{post.data.description}</p>
-      <div class={styles.meta}><PostDate date={post.data.date} /></div>
-      {post.collection === "drafts" && <PlaceholderNote>this post is a draft, so it is not part of the built site.</PlaceholderNote>}
+<BaseLayout title={post.data.title} description={post.data.description} accent={postAccent(post)}>
+  <article>
+    <header class={page.hero}>
+      <div class={`${styles.column} ${styles.header}`}>
+        <h1 class={page.title}>{post.data.title}</h1>
+        <p class={`${page.lead} ${styles.headerText}`}>{post.data.description}</p>
+        <PostDate date={post.data.date} />
+        {post.collection === "drafts" && <PlaceholderNote>this post is a draft, so it is not part of the built site.</PlaceholderNote>}
+      </div>
     </header>
-    <div class="prose"><Content /></div>
-    <p class={styles.end}><a href={sitePath("blog/")}>All posts</a></p>
+    <div class={`${styles.column} ${styles.body}`}>
+      <div class="prose"><Content /></div>
+      <p class={styles.end}><a href={sitePath("blog/")}>All posts</a></p>
+    </div>
   </article>
 </BaseLayout>

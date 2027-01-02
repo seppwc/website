@@ -17,6 +17,7 @@ export const styles = defineStyles({
     columnGap: "2rem",
     paddingBlock: "0.9rem",
   },
+  header: { background: theme.color.accent },
   gutter: { paddingInline: "max(1.25rem, calc((100vw - 1240px) / 2), 4vw)" },
   name: {
     fontFamily: theme.font.display,
@@ -34,5 +35,5 @@ export const styles = defineStyles({
     ":hover": { textDecoration: "underline" },
     '&[aria-current="page"]': { textDecoration: "underline", textDecorationThickness: "3px" },
   },
-  footer: { borderTop: `1px solid ${theme.color.line}`, color: theme.color.quiet },
+  footer: { background: theme.color.accent },
 });

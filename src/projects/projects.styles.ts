@@ -2,9 +2,9 @@ import { defineKeyframes, defineStyles } from "vaporcss";
 import { theme } from "../design/theme";
 
 export const fields = defineStyles({
-  guardrayl: { background: theme.color.guardrayl },
-  polyph: { background: theme.color.polyph },
-  vaporcss: { background: theme.color.vaporcss },
+  guardrayl: { background: theme.color.guardraylField },
+  polyph: { background: theme.color.polyphField },
+  vaporcss: { background: theme.color.vaporcssField },
 });
 
 const arrive = defineKeyframes({
@@ -18,7 +18,7 @@ export const styles = defineStyles({
     "@media (min-width: 800px)": { gridTemplateColumns: "repeat(3, 1fr)" },
   },
   panel: {
-    color: theme.color.ink,
+    color: theme.color.onField,
     textDecoration: "none",
     display: "grid",
     gridTemplateColumns: "5.5rem 1fr",
@@ -45,6 +45,7 @@ export const styles = defineStyles({
     "@media (min-width: 800px)": { minHeight: "3.2em" },
   },
   header: {
+    color: theme.color.onField,
     display: "grid",
     gap: "2rem",
     alignItems: "center",
@@ -60,7 +61,7 @@ export const styles = defineStyles({
   },
   tagline: { fontSize: "1.3rem", margin: "0.9rem 0 0", maxWidth: "34rem" },
   facts: { display: "flex", flexWrap: "wrap", columnGap: "1.75rem", marginTop: "1.25rem" },
-  fact: { color: theme.color.ink, paddingBlock: "0.6rem" },
+  fact: { color: theme.color.onField, paddingBlock: "0.6rem" },
   body: { maxWidth: "46rem", marginInline: "auto", paddingInline: "1.25rem", paddingBlock: "3rem 4rem" },
   related: { marginTop: "3rem" },
   relatedTitle: { fontSize: "1.75rem", marginBottom: "1.25rem" },

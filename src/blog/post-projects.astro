@@ -1,0 +1,21 @@
+---
+import { getEntries } from "astro:content";
+import { projectLook } from "../projects/projects";
+import { sitePath } from "../site";
+import type { Post } from "./posts";
+import { styles } from "./blog.styles";
+
+interface Props {
+  post: Post;
+}
+
+const projects = await getEntries(Astro.props.post.data.projects);
+---
+
+{
+  projects.map(({ id, data }) => (
+    <a class={styles.project} data-accent={projectLook(id).accent} href={sitePath(`projects/${id}/`)}>
+      {data.name}
+    </a>
+  ))
+}

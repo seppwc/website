@@ -31,7 +31,7 @@ defineGlobalStyles({
     textWrap: "balance",
     margin: 0,
   },
-  a: { color: theme.color.link, textUnderlineOffset: "0.18em" },
+  a: { color: theme.color.accentText, textUnderlineOffset: "0.18em" },
   ":focus-visible": { outline: "3px solid currentColor", outlineOffset: "3px" },
   "img, svg": { display: "block", maxWidth: "100%" },
 });
