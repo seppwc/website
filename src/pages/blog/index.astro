@@ -1,7 +1,6 @@
 ---
 import PostList from "../../blog/post-list.astro";
-import BlogWatermarks from "../../blog/blog-watermarks.astro";
-import { getDrafts, getPublishedPosts } from "../../blog/posts";
+import { BLOG_ACCENT, getDrafts, getPublishedPosts } from "../../blog/posts";
 import BaseLayout from "../../layout/base-layout.astro";
 import { styles as layout } from "../../layout/layout.styles";
 import { page } from "../../layout/page.styles";
@@ -10,8 +9,7 @@ const posts = await getPublishedPosts();
 const drafts = await getDrafts();
 ---
 
-<BaseLayout title="Blog" description="Posts about web development, Guardrayl, Polyph and VaporCSS.">
-  <BlogWatermarks />
+<BaseLayout title="Blog" accent={BLOG_ACCENT} description="Posts about web development, Guardrayl, Polyph and VaporCSS.">
   <section class={`${layout.gutter} ${page.section} ${page.split}`}>
     <div>
       <h1 class={page.title}>Blog</h1>

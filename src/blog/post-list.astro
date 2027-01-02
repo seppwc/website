@@ -1,5 +1,6 @@
 ---
 import PostDate from "./post-date.astro";
+import PostProjects from "./post-projects.astro";
 import { postUrl, type Post } from "./posts";
 import { styles } from "./blog.styles";
 
@@ -20,7 +21,10 @@ const { posts, headingLevel: Heading = "h2" } = Astro.props;
           <a class={styles.itemLink} href={postUrl(post)}>{post.data.title}</a>
         </Heading>
         <p class={styles.itemText}>{post.data.description}</p>
-        <div class={styles.meta}><PostDate date={post.data.date} /></div>
+        <div class={styles.meta}>
+          <PostDate date={post.data.date} />
+          <PostProjects post={post} />
+        </div>
       </li>
     ))
   }

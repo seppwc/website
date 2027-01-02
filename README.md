@@ -47,6 +47,10 @@ The domain is set in two places that must match: the repository settings under P
 
 `integrations/vaporcss.ts` keeps the stylesheet that VaporCSS 0.6.0 would otherwise lose in an Astro build. Colors and fonts are plain constants in `src/design/theme.ts`, because a `defineTheme` theme cannot be read from another file yet.
 
+## Colors
+
+Pages are neutral, with color only in small details: the stripe at the top, links, and the dots beside project names. The accents come from the three project logos: pink for Guardrayl, yellow for Polyph and teal for VaporCSS. They are in `src/design/accents.ts`. An element with `data-accent="polyph"`, and everything in it, uses that project's color. Each page passes its `accent` to the layout. A post about one project gets that project's color, and any other post gets the yellow of the blog page.
+
 ## Animations and easter eggs
 
 - Each logo has its own hover animation, in `src/projects/project-mark.motion.ts`. The parts that move are marked with `data-part` in the SVG files.

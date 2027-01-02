@@ -9,6 +9,8 @@ export const styles = defineStyles({
     left: "-9999px",
     ":focus": { left: "1rem", top: "1rem", background: theme.color.page, padding: "0.75rem 1rem", zIndex: 1 },
   },
+  stripe: { display: "flex", height: "5px" },
+  stripePart: { flexGrow: 1, background: theme.color.accent },
   bar: {
     display: "flex",
     flexWrap: "wrap",

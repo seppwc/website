@@ -5,7 +5,7 @@ import { page } from "../layout/page.styles";
 import { sitePath } from "../site";
 ---
 
-<BaseLayout title="Page not found">
+<BaseLayout title="Page not found" accent="vaporcss">
   <section class={`${layout.gutter} ${page.section}`}>
     <h1 class={page.title} data-evaporates>This page evaporated</h1>
     <p class={page.lead}>There is nothing at this address. Try the <a href={sitePath("blog/")}>blog</a> or the <a href={sitePath("projects/")}>projects</a>.</p>

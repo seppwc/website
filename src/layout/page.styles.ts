@@ -6,6 +6,7 @@ export const page = defineStyles({
   title: { fontSize: "clamp(2.25rem, 5.5vw, 3.5rem)" },
   sectionTitle: { fontSize: "clamp(1.75rem, 3.5vw, 2.25rem)" },
   lead: { fontSize: "1.2rem", color: theme.color.quiet, margin: "1rem 0 0", maxWidth: "38rem" },
+  leadLink: { color: "inherit" },
   split: {
     display: "grid",
     gap: "1.5rem",

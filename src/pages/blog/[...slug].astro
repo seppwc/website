@@ -2,7 +2,7 @@
 import { render } from "astro:content";
 import { styles } from "../../blog/blog.styles";
 import PostDate from "../../blog/post-date.astro";
-import { getDrafts, getPublishedPosts, type Post } from "../../blog/posts";
+import { getDrafts, getPublishedPosts, postAccent, type Post } from "../../blog/posts";
 import BaseLayout from "../../layout/base-layout.astro";
 import { page } from "../../layout/page.styles";
 import PlaceholderNote from "../../layout/placeholder-note.astro";
@@ -21,7 +21,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description}>
+<BaseLayout title={post.data.title} description={post.data.description} accent={postAccent(post)}>
   <article class={styles.article}>
     <header class={styles.header}>
       <h1 class={page.title}>{post.data.title}</h1>

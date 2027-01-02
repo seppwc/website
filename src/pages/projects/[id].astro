@@ -20,14 +20,14 @@ interface Props {
 
 const { project } = Astro.props;
 const { name, tagline, version, docs, repo, npm } = project.data;
-const { field } = projectLook(project.id);
+const { field, accent } = projectLook(project.id);
 const { Content } = await render(project);
 const posts = (await getPublishedPosts()).filter((post) =>
   post.data.projects.some(({ id }) => id === project.id),
 );
 ---
 
-<BaseLayout title={name} description={tagline}>
+<BaseLayout title={name} description={tagline} accent={accent}>
   <header class={`${layout.gutter} ${styles.header} ${field}`}>
     <div>
       <h1 class={page.title}>{name}</h1>

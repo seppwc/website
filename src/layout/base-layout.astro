@@ -2,6 +2,8 @@
 import "@fontsource-variable/figtree";
 import "@fontsource-variable/gabarito";
 import "@fontsource-variable/jetbrains-mono";
+import type { Accent } from "../design/accents";
+import "../design/accents";
 import "../design/global-styles";
 import "../design/prose";
 import { site, sitePath } from "../site";
@@ -10,11 +12,14 @@ import { styles } from "./layout.styles";
 interface Props {
   title?: string;
   description?: string;
+  /** The project whose color the links and small details use. */
+  accent: Accent;
 }
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, accent } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const stripe: Accent[] = ["guardrayl", "polyph", "vaporcss"];
 const links = [
   { href: sitePath("blog/"), label: "Blog" },
   { href: sitePath("projects/"), label: "Projects" },
@@ -36,8 +41,9 @@ const links = [
     <link rel="alternate" type="application/rss+xml" title={site.name} href={sitePath("rss.xml")} />
     <link rel="stylesheet" href={sitePath("vapor.css")} />
   </head>
-  <body class={styles.body}>
+  <body class={styles.body} data-accent={accent}>
     <a class={styles.skip} href="#content">Skip to content</a>
+    <div class={styles.stripe}>{stripe.map((part) => <span class={styles.stripePart} data-accent={part} />)}</div>
     <header class={`${styles.bar} ${styles.gutter}`}>
       <a class={styles.name} href={sitePath()}>{site.name}</a>
       <nav class={styles.nav} aria-label="Main">

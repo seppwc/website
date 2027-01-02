@@ -11,6 +11,7 @@ defineGlobalStyles({
   ".prose blockquote": {
     marginInline: 0,
     paddingInline: "1.5rem",
+    borderInlineStart: `4px solid ${theme.color.accent}`,
     fontFamily: theme.font.display,
     fontSize: "1.3rem",
     lineHeight: 1.4,
