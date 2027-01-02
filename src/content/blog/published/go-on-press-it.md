@@ -57,6 +57,66 @@ Each party is a live room, which arrived in Guardrayl 0.2.0. A room is one Cloud
 
 Phones do not ask for updates. They watch one query, `viewParty`, and the room runs it again for each person after every change.
 
+## The client: generated from the server
+
+The page never builds a request by hand. Guardrayl already knows the input, the output and the errors of every command and query, so it writes them down for the page. One script does it:
+
+```bash
+guardrayl openapi > openapi.json
+guardrayl rpc-types --file openapi.json --out ../web/src/party/api.ts
+```
+
+The result is a TypeScript file with one entry for each operation. This is the one for joining a party:
+
+```ts
+// apps/web/src/party/api.ts
+joinParty: {
+  input: {
+    roomId: string;
+    name: string;
+    emoji: string;
+  };
+  output: {};
+  errors: {
+    partyNotFound: undefined;
+    partyFull: undefined;
+  };
+};
+```
+
+For an ordinary HTTP API, the same file also has a ready-made `createClient()`. The game needs a connection that stays open, so it gives the generated types to the room client from `@guardrayl/rpc-client` instead:
+
+```ts
+const room = createRoomClient<Api>({ url, authorization, onStatus });
+```
+
+That client does two things. `room.call` runs a command once, and a tap on the button is one line:
+
+```ts
+room.call.party.press({ roomId: code });
+```
+
+`room.watch` follows a query. The phone gets the answer now, and again after every change:
+
+```ts
+room.watch.party.viewParty({ roomId: code }, (outcome) => {
+  if (outcome.ok) show(outcome.data);
+  else if (outcome.error === "notJoined") askForName();
+  else if (outcome.error === "partyNotFound") showPartyGone();
+});
+```
+
+I shortened these three from the real code, which also handles things like a room code that is already taken. If a phone loses its signal, the client connects again by itself, and the watch carries on.
+
+An expected failure is a value here, not an exception. The page has to look at `outcome.ok` before it can use the data, and TypeScript knows which errors each operation can return. To try that out, I had Claude rename `partyFull` to `noRoomLeft` on the server and generate the file again. The page stopped compiling at the line that still looked for the old name:
+
+```text
+PartySession.ts(122,25): error TS2367: This comparison appears to be
+  unintentional because the types [...] and '"partyFull"' have no overlap.
+```
+
+So once the file is generated again, a renamed error or a new required field on the server shows up as a type error in the page, not as a surprise in the middle of a game.
+
 ## The rules: no clock and no dice
 
 The rules are ordinary TypeScript classes, such as `Game`, `Round` and `Button`. They cannot read the clock or roll a die. The time and the random numbers are passed in, so a test can play a whole round without waiting for it.
@@ -148,7 +208,7 @@ Forget `hurry`, the wavy line under the clock in the last ten seconds, and the t
 
 The three frameworks do not know about each other. What joins them is types:
 
-1. Guardrayl writes a TypeScript file that describes every command and query, and the page uses it to call the server. The types of the game's view come straight from the server's domain folder, and a test checks that the page imports nothing else from there.
+1. The page calls the server through the types that Guardrayl generates. The types of the game's view come straight from the server's domain folder, and a test checks that the page imports nothing else from there.
 2. The page passes each new view to the Polyph store, whose events are typed.
 3. Polyph components put VaporCSS class names in `class`, as they would with any other string.
 
