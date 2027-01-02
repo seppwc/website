@@ -2,7 +2,7 @@
 name: Guardrayl
 tagline: A Node.js backend framework that checks your architecture like your types
 version: "0.1.0"
-docs: https://guardrayl.dev/docs
+website: https://guardrayl.dev/
 repo: https://github.com/seppwc/guardrayl
 npm: https://www.npmjs.com/package/guardrayl
 ---
