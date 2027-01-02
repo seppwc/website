@@ -13,9 +13,9 @@ const latestPosts = (await getPublishedPosts()).slice(0, LATEST_POST_COUNT);
 
 <BaseLayout accent="guardrayl">
   <section class={`${layout.gutter} ${page.section}`}>
-    <h1 class={page.title}>I build tools for the web and write about them</h1>
+    <h1 class={page.title}>I build tools and write about them</h1>
     <p class={page.lead}>
-      Notes on web development, and on making a{" "}
+      Notes on software development, and on making a{" "}
       <a class={page.leadLink} data-accent="guardrayl" href={sitePath("projects/guardrayl/")}>backend framework</a>, a{" "}
       <a class={page.leadLink} data-accent="polyph" href={sitePath("projects/polyph/")}>frontend framework</a> and a{" "}
       <a class={page.leadLink} data-accent="vaporcss" href={sitePath("projects/vaporcss/")}>CSS compiler</a>.
