@@ -1,6 +1,6 @@
 ---
 title: "One red button, three frameworks: building Go on, press it"
-description: "How a party game for phones uses Guardrayl on the server, Polyph for the screens and VaporCSS for the look, and where the three did not fit neatly."
+description: "How a party game for phones uses Guardrayl on the server, Polyph for the screens and VaporCSS for the look."
 date: 2027-01-02
 projects: [guardrayl, polyph, vaporcss]
 ---
@@ -153,13 +153,6 @@ The three frameworks do not know about each other. What joins them is types:
 3. Polyph components put VaporCSS class names in `class`, as they would with any other string.
 
 One class, `PartySession`, connects a phone to its party. It passes taps one way and views the other, and decides nothing itself.
-
-## What did not fit neatly
-
-- **The rules took two tries to place.** At first they were in a package of their own, outside Guardrayl, so that the page could run them too. That left the most important code in the project out of reach of Guardrayl's checks for domain code. Moving the rules into the server fixed that, and it is why the timetable exists.
-- **Practice mode has its own small game.** It works without a connection, so it cannot ask the server. The page therefore has a simpler version, with no power-ups, random events or sitting out. Its prizes come from the same file of numbers, but the basic rules, such as what happens at the limit, are now written twice.
-- **Small commands still need files.** Without the rules, the server has 31 files and just under 1,000 lines, including the examples. In `press`, the part that does something is three lines. The rest of the work is behind a port, where an adapter loads the game, runs the rules with the real clock and dice, and saves it.
-- **VaporCSS had to change first.** In version 0.6.0, a variable only worked in the file that defined it, so every style that used a theme colour had to sit in one shared file. Version 0.7.0 fixed that, and each style moved next to its component.
 
 ## What playing it changed
 
