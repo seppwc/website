@@ -5,6 +5,8 @@ date: 2027-01-01
 projects: [guardrayl]
 ---
 
+> **Update, 2 January 2027:** Guardrayl 0.2.0 added live rooms, which use WebSockets on Cloudflare. I have also built my first project with it, a party game. [Read how it works](../go-on-press-it/).
+
 Here is a mistake that most backend frameworks let you ship: you add an endpoint and forget the access check. The endpoint works, for everyone. No test fails, because nobody wrote a test for the check that isn't there.
 
 In Guardrayl, leaving it out is an error:
