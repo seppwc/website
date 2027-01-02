@@ -45,7 +45,7 @@ The domain is set in two places that must match: the repository settings under P
 
 ## VaporCSS in Astro
 
-`integrations/vaporcss.ts` keeps the stylesheet that VaporCSS 0.6.0 would otherwise lose in an Astro build. Colors and fonts are plain constants in `src/design/theme.ts`, because a `defineTheme` theme cannot be read from another file yet.
+`integrations/vaporcss.ts` keeps the stylesheet that VaporCSS 0.6.0 would otherwise lose in an Astro build. It also adds a version to the stylesheet's address, so that returning visitors never see a new page with old styles. Colors and fonts are plain constants in `src/design/theme.ts`, because a `defineTheme` theme cannot be read from another file yet.
 
 ## Colors
 
