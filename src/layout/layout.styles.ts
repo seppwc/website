@@ -1,5 +1,10 @@
-import { defineStyles } from "vaporcss";
+import { defineKeyframes, defineStyles } from "vaporcss";
 import { theme } from "../design/theme";
+
+const draw = defineKeyframes({
+  from: { strokeDasharray: "1", strokeDashoffset: "1" },
+  to: { strokeDasharray: "1", strokeDashoffset: "0" },
+});
 
 export const styles = defineStyles({
   body: { minHeight: "100dvh", display: "flex", flexDirection: "column" },
@@ -30,6 +35,12 @@ export const styles = defineStyles({
     color: theme.color.ink,
     textDecoration: "none",
     paddingBlock: "0.5rem",
+  },
+  logo: {
+    width: "2.25rem",
+    height: "2.25rem",
+    // The box is one line, so the pen can draw it again in one go.
+    ":is(a:hover, a:focus-visible) > & [data-pen-line]": { animation: `${draw} 1600ms ease-in-out` },
   },
   nav: { display: "flex", flexWrap: "wrap", columnGap: "clamp(1.1rem, 5vw, 1.75rem)" },
   navLink: {

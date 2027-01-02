@@ -6,6 +6,7 @@ import type { Accent } from "../design/accents";
 import "../design/accents";
 import "../design/global-styles";
 import "../design/prose";
+import boxLogo from "./box-logo.svg?raw";
 import { site, sitePath } from "../site";
 import { styles } from "./layout.styles";
 
@@ -46,7 +47,7 @@ const links = [
     <div class={styles.stripe}>{stripe.map((part) => <span class={styles.stripePart} data-accent={part} />)}</div>
     <header class={`${styles.bar} ${styles.gutter}`}>
       <a class={styles.name} href={sitePath()}>
-        <img src={sitePath("favicon.svg")} alt="" width="32" height="32" />
+        <span class={styles.logo} aria-hidden="true" set:html={boxLogo} />
         {site.name}
       </a>
       <nav class={styles.nav} aria-label="Main">

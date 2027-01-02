@@ -54,5 +54,6 @@ Pages are neutral, with color only in small details: the stripe at the top, link
 ## Animations and easter eggs
 
 - Each logo has its own hover animation, in `src/projects/project-mark.motion.ts`. The parts that move are marked with `data-part` in the SVG files.
+- The box beside the site name is a single line that never crosses itself, in `src/layout/box-logo.svg`. It draws itself again on hover. The browser tab icon is made from the same file.
 - Typing `guardrayl`, `polyph` or `vaporcss` on any page plays an easter egg. On a phone, tap the logo on a project page three times. The code is in `src/easter-eggs/`, and loads only when somebody finds one.
 - Visitors who ask their system for reduced motion see none of this.
