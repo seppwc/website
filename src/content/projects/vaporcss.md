@@ -15,6 +15,10 @@ Writing styles next to your components is convenient, but the usual options each
 
 VaporCSS keeps the styles in TypeScript, where your editor can complete and check them, and does the work at build time. Declarations that appear more than once share one class, and unused styles are removed from the final bundle.
 
+## Why I started it
+
+VaporCSS started as an experiment: I was trying to create a JSS plugin that would atomise style definitions, like Tailwind does. In the end, it felt easier to just try to learn how to write a compiler myself, in Babel.
+
 ## What it looks like
 
 You write this:
