@@ -20,6 +20,7 @@ interface Props {
 const { title, description = site.description, accent } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const previewImageUrl = new URL(sitePath("link-preview.png"), Astro.site);
 const stripe: Accent[] = ["guardrayl", "polyph", "vaporcss"];
 const links = [
   { href: sitePath("blog/"), label: "Blog" },
@@ -38,7 +39,15 @@ const links = [
     <meta property="og:title" content={title ?? site.name} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={previewImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A line drawing of an open cardboard box beside the name sepp @ lagbox" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={sitePath("favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={sitePath("apple-touch-icon.png")} />
     <link rel="alternate" type="application/rss+xml" title={site.name} href={sitePath("rss.xml")} />
     <link rel="stylesheet" href={sitePath("vapor.css")} />
   </head>
