@@ -16,7 +16,7 @@ export const styles = defineStyles({
     flexWrap: "wrap",
     justifyContent: "space-between",
     alignItems: "center",
-    columnGap: "2rem",
+    columnGap: "0.9rem",
     paddingBlock: "0.9rem",
   },
   gutter: { paddingInline: "max(1.25rem, calc((100vw - 1240px) / 2), 4vw)" },
@@ -31,7 +31,7 @@ export const styles = defineStyles({
     textDecoration: "none",
     paddingBlock: "0.5rem",
   },
-  nav: { display: "flex", flexWrap: "wrap", columnGap: "1.75rem" },
+  nav: { display: "flex", flexWrap: "wrap", columnGap: "clamp(1.1rem, 5vw, 1.75rem)" },
   navLink: {
     color: theme.color.ink,
     textDecoration: "none",
