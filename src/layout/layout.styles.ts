@@ -42,7 +42,7 @@ export const styles = defineStyles({
     // The box is one line, so the pen can draw it again in one go.
     ":is(a:hover, a:focus-visible) > & [data-pen-line]": { animation: `${draw} 1600ms ease-in-out` },
   },
-  nav: { display: "flex", flexWrap: "wrap", columnGap: "clamp(1.1rem, 5vw, 1.75rem)" },
+  nav: { display: "flex", flexWrap: "wrap", columnGap: "clamp(1.1rem, 5vw, 2.25rem)" },
   navLink: {
     color: theme.color.ink,
     textDecoration: "none",

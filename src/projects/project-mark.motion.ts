@@ -14,17 +14,22 @@ const scatter = defineKeyframes({
 /** How far the strip of the Polyph logo moves along its path: the whole stem, then half a turn. */
 const ROLL_LENGTH = 384;
 
-/** The gap starts this far ahead of the strip, as in `polyph.svg`. */
-const GAP_LEAD = 7;
+/**
+ * Where the dashes start in `polyph.svg`, plus one whole dash pattern. That looks the
+ * same, and keeps the offsets above zero: Safari draws negative ones in the wrong place
+ * (https://bugs.webkit.org/show_bug.cgi?id=249307).
+ */
+const STRIP_START = 2384;
+const GAP_START = 2378;
 
 const roll = defineKeyframes({
-  "0%, 100%": { strokeDashoffset: "0" },
-  "48%, 54%": { strokeDashoffset: `${-ROLL_LENGTH}` },
+  "0%, 100%": { strokeDashoffset: `${STRIP_START}` },
+  "48%, 54%": { strokeDashoffset: `${STRIP_START - ROLL_LENGTH}` },
 });
 
 const rollGap = defineKeyframes({
-  "0%, 100%": { strokeDashoffset: `${GAP_LEAD}` },
-  "48%, 54%": { strokeDashoffset: `${GAP_LEAD - ROLL_LENGTH}` },
+  "0%, 100%": { strokeDashoffset: `${GAP_START}` },
+  "48%, 54%": { strokeDashoffset: `${GAP_START - ROLL_LENGTH}` },
 });
 
 const evaporate = defineKeyframes({
