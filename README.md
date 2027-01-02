@@ -39,7 +39,7 @@ In a post, link to other pages of the site with a relative link, such as `[Polyp
 
 ## Publishing the site
 
-`.github/workflows/deploy.yml` checks and builds the site for every pull request. After each push to `main`, it also publishes it to GitHub Pages at <https://blog.lagbox.dev>. In the repository settings, the source under Pages must be "GitHub Actions".
+`.github/workflows/deploy.yml` checks and builds the site for every pull request. After each push to `main`, it also publishes it to GitHub Pages at <https://lagbox.dev>. In the repository settings, the source under Pages must be "GitHub Actions".
 
 The domain is set in two places that must match: the repository settings under Pages, and `url` in `src/site.ts`. Without a custom domain, use `https://seppwc.github.io` as the `url` and `/website/` as the `base`.
 
