@@ -1,6 +1,6 @@
 export const site = {
   /** Must match the custom domain in the Pages settings of the repository. */
-  url: "https://blog.lagbox.dev",
+  url: "https://lagbox.dev",
   /** The folder of the domain that the site is in. */
   base: "/",
   name: "sepp @ lagbox",
