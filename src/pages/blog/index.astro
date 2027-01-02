@@ -10,11 +10,11 @@ const drafts = await getDrafts();
 ---
 
 <BaseLayout title="Blog" accent={BLOG_ACCENT} description="Posts about web development, Guardrayl, Polyph and VaporCSS.">
-  <section class={`${layout.gutter} ${page.hero}`}>
-    <h1 class={page.title}>Blog</h1>
-    <p class={page.lead}>Web development, and how I build my projects.</p>
-  </section>
-  <section class={`${layout.gutter} ${page.section}`}>
+  <section class={`${layout.gutter} ${page.section} ${page.split}`}>
+    <div>
+      <h1 class={page.title}>Blog</h1>
+      <p class={page.lead}>Web development, and how I build my projects.</p>
+    </div>
     <PostList posts={posts} />
   </section>
   {

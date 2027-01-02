@@ -9,6 +9,8 @@ export const styles = defineStyles({
     left: "-9999px",
     ":focus": { left: "1rem", top: "1rem", background: theme.color.page, padding: "0.75rem 1rem", zIndex: 1 },
   },
+  stripe: { display: "flex", height: "5px" },
+  stripePart: { flexGrow: 1, background: theme.color.accent },
   bar: {
     display: "flex",
     flexWrap: "wrap",
@@ -17,7 +19,6 @@ export const styles = defineStyles({
     columnGap: "2rem",
     paddingBlock: "0.9rem",
   },
-  header: { background: theme.color.accent },
   gutter: { paddingInline: "max(1.25rem, calc((100vw - 1240px) / 2), 4vw)" },
   name: {
     fontFamily: theme.font.display,
@@ -35,5 +36,5 @@ export const styles = defineStyles({
     ":hover": { textDecoration: "underline" },
     '&[aria-current="page"]': { textDecoration: "underline", textDecorationThickness: "3px" },
   },
-  footer: { background: theme.color.accent },
+  footer: { borderTop: `1px solid ${theme.color.line}`, color: theme.color.quiet },
 });

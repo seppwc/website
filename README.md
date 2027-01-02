@@ -49,7 +49,7 @@ The domain is set in two places that must match: the repository settings under P
 
 ## Colors
 
-The accents come from the three project logos: pink for Guardrayl, yellow for Polyph and teal for VaporCSS. They are in `src/design/accents.ts`. An element with `data-accent="polyph"`, and everything in it, uses that project's color. Each page passes its `accent` to the layout. A post about one project gets that project's color, and any other post gets the yellow of the blog page.
+Pages are neutral, with color only in small details: the stripe at the top, links, and the dots beside project names. The accents come from the three project logos: pink for Guardrayl, yellow for Polyph and teal for VaporCSS. They are in `src/design/accents.ts`. An element with `data-accent="polyph"`, and everything in it, uses that project's color. Each page passes its `accent` to the layout. A post about one project gets that project's color, and any other post gets the yellow of the blog page.
 
 ## Animations and easter eggs
 

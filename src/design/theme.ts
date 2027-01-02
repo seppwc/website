@@ -1,7 +1,8 @@
 /**
  * These are plain constants, because VaporCSS 0.6.0 cannot read a `defineTheme`
  * theme from another file. Each color is `light-dark(light, dark)`, so it follows the
- * visitor's system setting. Every accent comes from a project logo.
+ * visitor's system setting. The fields and accents take their colors from the
+ * three project logos.
  */
 export const theme = {
   color: {
@@ -14,11 +15,9 @@ export const theme = {
     accentText: "var(--accent-text)",
     code: "#21131f",
     inlineCode: "light-dark(#f6eef4, #2b1f2a)",
-    /** Deep in light mode too, because the logos are drawn in the accents themselves. */
-    onField: "#fff8fd",
-    guardraylField: "#5c0f50",
-    polyphField: "#5a3c00",
-    vaporcssField: "#06505c",
+    guardrayl: "light-dark(#ffd6f7, #3a0a33)",
+    polyph: "light-dark(#ffeaa3, #3b2b08)",
+    vaporcss: "light-dark(#c4f1f3, #073540)",
     note: "light-dark(#ffeaa3, #3b2b08)",
   },
   font: {

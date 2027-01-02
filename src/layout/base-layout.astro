@@ -12,12 +12,14 @@ import { styles } from "./layout.styles";
 interface Props {
   title?: string;
   description?: string;
+  /** The project whose color the links and small details use. */
   accent: Accent;
 }
 
 const { title, description = site.description, accent } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const stripe: Accent[] = ["guardrayl", "polyph", "vaporcss"];
 const links = [
   { href: sitePath("blog/"), label: "Blog" },
   { href: sitePath("projects/"), label: "Projects" },
@@ -41,7 +43,8 @@ const links = [
   </head>
   <body class={styles.body} data-accent={accent}>
     <a class={styles.skip} href="#content">Skip to content</a>
-    <header class={`${styles.bar} ${styles.gutter} ${styles.header}`}>
+    <div class={styles.stripe}>{stripe.map((part) => <span class={styles.stripePart} data-accent={part} />)}</div>
+    <header class={`${styles.bar} ${styles.gutter}`}>
       <a class={styles.name} href={sitePath()}>{site.name}</a>
       <nav class={styles.nav} aria-label="Main">
         {
