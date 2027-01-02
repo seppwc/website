@@ -19,7 +19,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { name, tagline, version, docs, repo, npm } = project.data;
+const { name, tagline, version, website, repo, npm } = project.data;
 const { field, accent } = projectLook(project.id);
 const { Content } = await render(project);
 const posts = (await getPublishedPosts()).filter((post) =>
@@ -33,7 +33,7 @@ const posts = (await getPublishedPosts()).filter((post) =>
       <h1 class={page.title}>{name}</h1>
       <p class={styles.tagline}>{tagline}</p>
       <div class={styles.facts}>
-        <a class={styles.fact} href={docs}>Documentation</a>
+        <a class={styles.fact} href={website}>Website</a>
         <a class={styles.fact} href={repo}>GitHub</a>
         <a class={styles.fact} href={npm}>npm (version {version})</a>
       </div>

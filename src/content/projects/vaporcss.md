@@ -2,7 +2,7 @@
 name: VaporCSS
 tagline: Write styles in TypeScript and ship plain CSS
 version: "0.6.0"
-docs: https://seppwc.github.io/vaporcss/docs
+website: https://seppwc.github.io/vaporcss/
 repo: https://github.com/seppwc/vaporcss
 npm: https://www.npmjs.com/package/vaporcss
 ---

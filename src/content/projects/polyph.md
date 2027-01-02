@@ -2,7 +2,7 @@
 name: Polyph
 tagline: A TypeScript frontend framework built for AI to write
 version: "0.5.0"
-docs: https://seppwc.github.io/polyph/docs
+website: https://seppwc.github.io/polyph/
 repo: https://github.com/seppwc/polyph
 npm: https://www.npmjs.com/package/polyph
 ---

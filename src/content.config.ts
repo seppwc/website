@@ -28,7 +28,7 @@ const projects = defineCollection({
     name: z.string(),
     tagline: z.string().max(90),
     version: z.string(),
-    docs: z.url(),
+    website: z.url(),
     repo: z.url(),
     npm: z.url(),
   }),
