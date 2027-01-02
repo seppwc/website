@@ -1,8 +1,8 @@
 export const site = {
-  /** With an own domain, use its address here and "/" as the base. */
-  url: "https://seppwc.github.io",
+  /** Must match the custom domain in the Pages settings of the repository. */
+  url: "https://blog.lagbox.dev",
   /** The folder of the domain that the site is in. */
-  base: "/website/",
+  base: "/",
   name: "seppcodes",
   description: "Notes on web development, and the tools I build: Guardrayl, Polyph and VaporCSS.",
   github: "https://github.com/seppwc",
